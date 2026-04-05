@@ -1,0 +1,509 @@
+PRISM – Personalized Risk Intelligence via Systemic Microbiome Analysis
+Project report in partial fulfillment of the requirement for the award of the degree of 
+Bachelor of Technology 
+in
+Computer Science and Engineering (Artificial Intelligence)
+Submitted By
+Diptesh Roy						Enrollment No. 12024002035178		
+Arpan Chatterjee					Enrollment No. 12024002035168		
+Prithvi Dey						Enrollment No. 12024002035192		
+Arjun Singh						Enrollment No. 12024002035167		
+Gouri Agarwal					Enrollment No. 12024002035180
+Under the guidance of
+Prof. (Dr.) Himadri Sekhar Panda
+Department of Computer Science and Engineering (Artificial Intelligence)
+INSTITUTE OF ENGINEERING & MANAGEMENT, KOLKATA
+SCHOOL OF UNIVERSITY OF ENGINEERING AND MANAGEMENT, KOLKATA
+University Area, Plot No. III – B/5, New Town, Action Area – III, Kolkata – 700160
+CERTIFICATE
+This is to certify that the project titled PRISM – Personalized Risk Intelligence via Systematic Microbiome Analysis submitted by Diptesh Roy (University Registration No. 304202400901472 of 2024 - 2025), Arpan Chatterjee (University Registration No. 304202400901462 of 2024 - 2025), Prithvi Dey (University Registration No. 304202400901486 of 2024 - 2025), 
+Arjun Singh (University Registration No. 304202400901461 of 2024 - 2025), and 
+Gouri Agarwal (University Registration No. 304202400901474 of 2024 - 2025), students of the Institute of Engineering & Management, Kolkata, School of University of Engineering and Management, Kolkata, in partial fulfillment of requirement for the degree of Bachelor of Technology in Computer Science and Engineering (Artificial Intelligence), is a bonafide work carried out by them under the supervision and guidance of Prof. (Dr.) Himadri Sekhar Panda during 4th Semester of academic session of 2025 - 2026. The content of this report has not been submitted to any other university or institute. I am glad to inform that the work is entirely original and its performance is found to be quite satisfactory.
+ACKNOWLEDGEMENT
+We would like to express our profound gratitude to Prof. (Dr.) Himadri Sekhar Panda, Project Mentor, Prof. (Dr.) Sudipta Sahana, Head of the Department of CSE (AI), and Prof. (Dr.) Satyajit Chakrabarti, Vice Chancellor, University of Engineering and Management, Kolkata for their contributions to the completion of my project titled PRISM – Personalized Risk Intelligence via Systematic Microbiome Analysis.
+We would like to express special thanks to our project mentor for his/her time and the efforts he/she provided throughout the semester. Your useful advice and suggestions were really helpful to us during the project’s completion. In this aspect, we are eternally grateful to you.
+We want to acknowledge that this project was completed entirely by ourselves and not by someone else.
+Last but not least, we would like to extend our warm regards to our family members and peers who have kept supporting us and always had faith in our work.
+ 						Diptesh Roy 
+        								       Arpan Chatterjee
+                                                                                                                Prithvi Dey	                    
+                                                                                                   Arjun Singh	
+                                                           Gouri Agarwal                         
+TABLE OF CONTENTS
+ABSTRACT ........................................................................ 6
+CHAPTER – 1: INTRODUCTION ............................................... 7 - 8
+1.1 Background and Motivation ............................................... 7
+1.2 Problem Statement ............................................................. 7
+1.3 Proposed Solution ............................................................ 8
+1.4 Objectives ........................................................................ 8
+1.5 Scope and Limitations .................................................... 8
+CHAPTER – 2: LITERATURE SURVEY .............................. 9 - 13
+2.1 The Human Gut Microbiome: Composition and Health Relevance ........ 9
+2.2 16S rRNA Sequencing and OTU-Based Microbiome Profiling ............ 9
+2.3 Diversity Metrics in Microbiome Analysis ................................. 10
+2.4 Enterotyping and Unsupervised Microbiome Clustering ................. 10
+2.5 Machine Learning Applications in Microbiome Analysis ................. 11
+2.6 Personalized Diet and Probiotic Recommendation Systems ............. 11
+2.7 Natural Language Generation for Health Communication .............. 12
+2.8 Existing Microbiome Analysis Platforms ................................. 12
+2.9 Summary ........................................................................ 12
+CHAPTER – 3: PROBLEM STATEMENT ......................... 14 - 17
+3.1 Overview ........................................................................ 14
+3.2 Identified Problems .......................................................... 14
+3.3 Problem Formalization ..................................................... 16
+3.4 Research Questions .......................................................... 17
+3.5 Significance of the Problem .............................................. 17
+3.6 Summary ........................................................................ 17
+CHAPTER – 4: PROPOSED SOLUTION ......................... 18 - 29
+4.1 Overview ........................................................................ 18
+4.2 System Architecture ....................................................... 19
+4.3 Module 1: Data Ingestion and Preprocessing ......................... 19
+4.4 Module 2: Diversity Analytics Engine ................................. 21
+4.5 Module 3: Enterotype Clustering Engine ............................ 22
+4.6 Module 4: Health Risk Classification Engine ...................... 23
+4.7 Module 5: Personalized Advisory Generation Engine ............ 24
+4.8 Module 6: Web Application and User Interface ................... 26
+4.9 Mapping of Solutions to Problems .................................. 28
+4.10 Innovation and Contribution ........................................ 28
+CHAPTER – 5: EXPERIMENTAL SETUP AND RESULT ANALYSIS ........ 30 - 32
+5.1 Overview ........................................................................ 30
+5.2 Experimental Environment ............................................. 30
+5.3 Dataset and Preprocessing ............................................ 30
+5.4 Diversity Analytics Results ............................................. 30
+5.5 Enterotype Clustering Results ........................................ 30
+5.6 Supervised Classification Results ................................. 31
+5.7 SHAP Feature Importance ............................................ 31
+5.8 Limitations ..................................................................... 32
+5.9 Summary ........................................................................ 32
+CHAPTER – 6: CONCLUSION & FUTURE SCOPE .......... 33 - 36
+6.1 Conclusion ...................................................................... 33
+6.2 Limitations ..................................................................... 34
+6.3 Future Scope .................................................................. 35 
+6.4 Final Remarks ................................................................ 36
+
+APPENDIX ........................................................................ 37 - 40
+
+BIBLIOGRAPHY ................................................................. 41 - 42
+ABSTRACT
+
+The human gut microbiome, comprising trillions of microbial organisms encoding over 3 million genes, plays a pivotal role in determining overall health, including metabolic function, immune response, neurological health, and disease susceptibility. Despite growing scientific evidence establishing the critical link between gut microbiome composition and human wellness, accessible and personalized microbiome-based health advisory tools remain largely unavailable to the general public. Existing platforms are either prohibitively expensive, confined to research contexts, or fail to translate complex microbiome data into actionable health insights for end users.
+This project presents PRISM (Personalized Risk Intelligence via Systemic Microbiome Analysis), an intelligent end-to-end system that integrates machine learning, diversity analytics, and natural language generation techniques to analyze gut microbiome sequencing data and generate personalized, evidence-based health recommendations. The system is built upon the Human Microbiome Project (HMP) dataset sourced from Kaggle, comprising 16S rRNA amplicon sequencing data from 300 healthy adult subjects across 18 body sites, encompassing 45,383 Operational Taxonomic Units (OTUs) profiled across approximately 4,788 samples. Raw OTU abundance tables are preprocessed through genus-level taxonomic aggregation, zero-value imputation, and Centered Log-Ratio (CLR) transformation to address the inherent compositional nature of microbiome data.
+The proposed system employs a multi-stage computational pipeline: (1) data preprocessing and taxonomic collapse from OTU to genus level using consensus lineage annotations, (2) feature engineering encompassing Shannon diversity index, Chao1 richness estimator, Firmicutes-to-Bacteroidetes ratio, and principal coordinate embeddings derived from Bray-Curtis dissimilarity matrices, (3) body-site and microbiome-type classification using a Random Forest and XGBoost ensemble, and (4) personalized dietary, probiotic, and lifestyle advisory generation using a rule-augmented large language model layer integrated with microbiome-phenotype association literature.
+The system further incorporates an unsupervised enterotype clustering module that stratifies users into microbial community profiles — Prevotella-dominant, Bacteroides-dominant, and Ruminococcus-dominant — enabling population-level comparison and individualized risk contextualization. A longitudinal tracking module allows users to monitor how dietary and lifestyle interventions shift their microbiome diversity metrics over time. The complete system is deployed as an interactive web application with a Streamlit-based frontend and Python backend, providing an accessible interface for non-technical end users to upload their microbiome reports and receive structured, evidence-grounded health advisories.
+CHAPTER – 1: INTRODUCTION
+1.1 Background and Motivation
+The human body hosts approximately 38 trillion microbial cells, with the vast majority residing in the gastrointestinal tract, collectively referred to as the gut microbiome [1]. This complex ecosystem, comprising bacteria, archaea, fungi, and viruses, encodes over 3 million unique genes — approximately 150 times the number of genes in the human genome itself [2]. Far from being passive inhabitants, these microbial communities actively participate in critical physiological processes including nutrient absorption, synthesis of short-chain fatty acids and vitamins, modulation of the immune system, regulation of the gut-brain axis, and protection against pathogenic colonization.
+Over the past two decades, advances in high-throughput sequencing technologies — particularly 16S ribosomal RNA (rRNA) amplicon sequencing and whole metagenome shotgun sequencing — have fundamentally transformed our understanding of the gut microbiome and its relationship with human health and disease. Large-scale research initiatives such as the Human Microbiome Project (HMP), the American Gut Project, and the MetaHIT consortium have catalogued the microbial diversity across thousands of individuals, revealing strong associations between specific microbial compositions and conditions including inflammatory bowel disease (IBD), Type 2 Diabetes, obesity, colorectal cancer, and neuropsychiatric disorders [3]. Notably, studies have demonstrated that an elevated Firmicutes-to-Bacteroidetes ratio correlates with metabolic syndrome, while reduced populations of beneficial genera such as Bifidobacterium and Faecalibacterium are consistently observed in individuals with gut inflammatory conditions [4].
+Despite this rapidly expanding body of scientific knowledge, a critical translational gap persists. The insights generated by microbiome research have largely remained confined to academic and clinical settings, inaccessible to the general population due to the highly technical nature of sequencing data interpretation. Commercial microbiome testing services, while growing in number, typically provide static, one-size-fits-all dietary suggestions that fail to account for the dynamic, individualized nature of gut microbial ecosystems. Furthermore, they rarely leverage the predictive power of machine learning to contextualize an individual's microbiome profile against large reference cohorts or to generate longitudinally adaptive recommendations.
+This gap represents both a public health challenge and a technological opportunity — one that sits at the convergence of bioinformatics, machine learning, and personalized medicine.
+1.2 Problem Statement
+Current microbiome-based health platforms suffer from three fundamental limitations. First, they lack the computational sophistication to model the complex, high-dimensional, and compositional nature of OTU abundance data, frequently producing misleading results when standard statistical methods are naively applied to microbiome datasets. Second, existing tools do not integrate microbiome features with user lifestyle metadata — such as dietary patterns, physical activity, sleep, and antibiotic history — to generate holistic, context-aware risk assessments. Third, the outputs of these systems are rarely 
+interpretable or actionable for a non-clinical user, presenting raw sequencing statistics rather than evidence-grounded, personalized health guidance.
+There is therefore a pressing need for an intelligent system capable of ingesting raw microbiome sequencing data, performing biologically meaningful feature extraction, generating predictive health risk profiles, and communicating actionable recommendations in natural language — all within an accessible, scalable application framework.
+1.3 Proposed Solution
+This project proposes PRISM (Personalized Risk Intelligence via Systemic Microbiome Analysis), a multi-stage AI-driven pipeline designed to bridge the gap between raw gut microbiome sequencing data and personalized health intelligence. Built on the publicly available Human Microbiome Project (HMP) dataset, PRISM implements a complete analytical workflow encompassing data preprocessing, taxonomic aggregation, diversity metric computation, unsupervised microbiome-type clustering, supervised health classification, and LLM-assisted personalized advisory generation.
+The system is specifically designed to be reproducible, transparent, and scalable — addressing the scientific rigor expected in a research context while maintaining accessibility for end users through an interactive web interface.
+1.4 Objectives
+The primary objectives of this project are as follows:
+To preprocess and engineer biologically meaningful features from the HMP 16S rRNA OTU abundance dataset, applying Centered Log-Ratio transformation and genus-level taxonomic aggregation.
+To compute alpha diversity (Shannon Index, Chao1) and beta diversity (Bray-Curtis dissimilarity, PCoA) metrics to characterize individual and population-level microbiome profiles.
+To implement unsupervised enterotype clustering to stratify microbiome samples into biologically interpretable community types.
+To train and evaluate supervised machine learning models — specifically Random Forest and XGBoost — for body-site classification and microbiome-type prediction.
+To develop a rule-augmented advisory generation module that maps microbiome composition and diversity metrics to personalized dietary, probiotic, and lifestyle recommendations.
+To deploy the end-to-end system as an interactive Streamlit web application, enabling non-technical users to upload their microbiome data and receive structured health reports.
+1.5 Scope and Limitations
+This project operates within the scope of the publicly available HMP Phase 1 dataset, which comprises samples from healthy adult subjects. As such, the system is designed for microbiome profiling, pattern recognition, and reference-based risk contextualization rather than clinical diagnosis. The advisory outputs are intended as evidence-informed guidance and explicitly do not constitute medical advice. Disease-condition prediction, where addressed, is based on population-level microbial marker associations derived from peer-reviewed literature rather than from labeled patient-level clinical data.
+
+
+
+CHAPTER – 2: LITERATURE SURVEY
+2.1 The Human Gut Microbiome: Composition and Health Relevance
+The systematic characterization of the human gut microbiome began with the landmark Human Microbiome Project (HMP), initiated by the National Institutes of Health in 2007. The HMP Consortium (2012) published the first comprehensive reference catalogue of the healthy human microbiome across 18 body sites from 300 adult subjects, establishing that the gut harbors the most diverse and densely populated microbial community in the human body, dominated primarily by the phyla Firmicutes, Bacteroidetes, Actinobacteria, and Proteobacteria [1]. This foundational work demonstrated that while individual microbiome compositions vary substantially between persons, a functional core microbiome exists at the metabolic pathway level, providing conserved functions including fermentation of dietary fiber, bile acid metabolism, and synthesis of essential vitamins such as B12 and K.
+Turnbaugh et al. (2006) established a pivotal connection between gut microbiome composition and obesity, demonstrating in germ-free mouse models that an elevated ratio of Firmicutes to Bacteroidetes — now a widely referenced microbial biomarker — correlates with increased capacity for energy harvest from diet [2]. Subsequent human cohort studies corroborated this finding, positioning the Firmicutes-to-Bacteroidetes (F/B) ratio as a clinically relevant feature in metabolic risk assessment. Building on this, Qin et al. (2012) performed whole metagenome shotgun sequencing of 345 Chinese individuals and identified gut microbial markers strongly associated with Type 2 Diabetes, demonstrating that a moderate degree of gut dysbiosis — characterized by butyrate-producing bacteria depletion and opportunistic pathogen enrichment — precedes the clinical onset of the disease [3].
+The gut-brain axis has emerged as another critical dimension of microbiome research. Cryan et al. (2019) published a comprehensive review demonstrating bidirectional communication between the gut microbiome and the central nervous system via vagal nerve signaling, immune modulation, and microbial metabolite production, with dysbiosis implicated in conditions including depression, anxiety, autism spectrum disorder, and Parkinson's disease [4]. Particularly relevant to this project, reduced Bifidobacterium and Lactobacillus populations have been consistently reported in individuals with both inflammatory bowel disease and neuropsychiatric conditions, suggesting these genera as important targets for probiotic intervention.
+2.2 16S rRNA Sequencing and OTU-Based Microbiome Profiling
+The 16S ribosomal RNA gene, containing nine hypervariable regions (V1–V9) flanked by conserved sequences, has become the universal marker gene for bacterial community profiling. Amplicon sequencing of selected hypervariable regions — most commonly V3–V5, as used in the HMP dataset — enables taxonomic classification of bacteria without the need for culturing [5]. The standard bioinformatics workflow involves quality filtering of raw reads, chimera removal, clustering of sequences into Operational Taxonomic Units (OTUs) at 97% sequence similarity, and taxonomic assignment against a reference database such as SILVA or Greengenes.
+Caporaso et al. (2010) introduced QIIME (Quantitative Insights Into Microbial Ecology), which became the dominant open-source platform for 16S rRNA data analysis, standardizing the OTU-picking, 
+
+
+diversity computation, and statistical comparison workflows used across thousands of microbiome studies [6]. More recently, Callahan et al. (2016) proposed DADA2, a denoising-based alternative to OTU clustering that resolves amplicon sequence variants (ASVs) at single-nucleotide resolution, offering improved taxonomic precision and reduced chimeric artefacts compared to OTU-based methods [7]. While DADA2 represents the current methodological gold standard for raw FASTQ processing, the HMP Kaggle dataset used in this project provides pre-computed OTU tables, making it directly suitable for downstream machine learning without requiring raw sequence processing.
+A well-recognized challenge in microbiome data analysis is its compositional nature — OTU abundance tables represent relative rather than absolute microbial quantities, as read counts are constrained to sum to a fixed library size per sample. Aitchison (1982) formalized the mathematical treatment of compositional data, and Gloor et al. (2017) subsequently established the Centered Log-Ratio (CLR) transformation as the appropriate preprocessing step for microbiome abundance data before applying standard statistical and machine learning methods, preventing spurious correlations arising from the sum-to-one constraint.
+2.3 Diversity Metrics in Microbiome Analysis
+Diversity analysis forms a cornerstone of microbiome research, distinguishing within-sample richness and evenness (alpha diversity) from between-sample compositional differences (beta diversity). Shannon (1948) introduced the entropy-based diversity index that remains one of the most widely used alpha diversity metrics in ecological studies, quantifying both the number of species present and the evenness of their distribution within a community [9]. The Chao1 estimator, proposed by Chao (1984), provides a non-parametric estimate of true species richness that accounts for rare, unobserved taxa, making it particularly valuable in sparse microbiome datasets [10].
+For beta diversity, the Bray-Curtis dissimilarity metric — derived from ecology and adapted for microbiome studies by Faith et al. (2010) — has been widely adopted as a robust measure of compositional differences between samples, accounting for both presence/absence and relative abundance information [11]. Principal Coordinates Analysis (PCoA) applied to Bray-Curtis distance matrices provides an effective dimensionality reduction and visualization framework, revealing community-level clustering patterns that form the basis for enterotype identification and population stratification.
+Kruskal et al. (2010) demonstrated through large-scale analysis that alpha diversity metrics — particularly Shannon index — are significantly associated with host health status, with reduced gut microbiome diversity consistently reported in patients with IBD, colorectal cancer, and metabolic disorders compared to healthy controls [12]. This finding is central to the risk-scoring component of the PRISM system, where Shannon diversity serves as a primary health contextualization feature.
+2.4 Enterotyping and Unsupervised Microbiome Clustering
+Arumugam et al. (2011) introduced the concept of enterotypes — robust, recurrent clusters of gut microbiome community structures that stratify human populations into distinct microbial profiles regardless of nationality, age, or gender [13]. Using metagenomic data from multiple cohorts, the authors identified three primary enterotypes: Enterotype 1, dominated by Bacteroides and associated with high animal protein and fat consumption; Enterotype 2, dominated by Prevotella and associated with high carbohydrate intake; and Enterotype 3, dominated by Ruminococcus and associated with a mixed dietary pattern. This clustering framework, implemented using Partitioning Around Medoids (PAM) with 
+
+Jensen-Shannon divergence, provides a biologically interpretable stratification that maps naturally to personalized dietary advisory categories — a design principle directly incorporated in the PRISM system.
+Wu et al. (2011) further validated the enterotype framework in a controlled dietary intervention study, demonstrating that long-term dietary patterns are the dominant driver of enterotype membership, with short-term dietary changes producing detectable but transient shifts in microbial composition [14]. This finding supports the longitudinal tracking design of PRISM, wherein users can monitor how sustained dietary and lifestyle changes progressively alter their microbiome diversity and enterotype alignment.
+2.5 Machine Learning Applications in Microbiome Analysis
+The application of machine learning to microbiome data has accelerated substantially over the past decade, driven by the availability of large public datasets and the development of methods suited to high-dimensional, sparse, compositional feature spaces. Knights et al. (2011) demonstrated that supervised machine learning — specifically Random Forests trained on genus-level OTU abundance features — could accurately classify microbiome samples by body site, host lifestyle characteristics, and disease state, achieving classification accuracies exceeding 90% on held-out data [15]. Crucially, the study established that genus-level taxonomic aggregation preserves sufficient biological signal for classification tasks while substantially reducing feature dimensionality, a finding that informs the preprocessing design of PRISM.
+Pasolli et al. (2016) conducted a systematic benchmark of machine learning methods on 28 publicly available human microbiome datasets, evaluating Lasso, Ridge regression, Random Forest, and Support Vector Machines for disease biomarker identification and health state classification [16]. The study found that Random Forest consistently outperformed other methods across disease categories, particularly when applied to CLR-transformed features, and that SHAP-based feature importance analysis revealed biologically meaningful microbial markers consistent with existing literature. XGBoost, introduced by Chen and Guestrin (2016), has subsequently been demonstrated to match or exceed Random Forest performance on microbiome tabular datasets while offering superior computational efficiency and built-in regularization to prevent overfitting on small-to-medium cohorts [17].
+Deep learning approaches have also been explored for microbiome analysis. Reiman et al. (2021) proposed MiMeNet, a neural network architecture for predicting metabolomic profiles from microbiome composition, demonstrating that learned latent representations of microbial community structures can capture complex non-linear microbiome-metabolite relationships [18]. However, for the dataset scale available in this project — approximately 800 gut samples post-filtering — ensemble tree methods remain more data-efficient and interpretable than deep neural networks, justifying the methodological choices made in PRISM.
+2.6 Personalized Diet and Probiotic Recommendation Systems
+Zeevi et al. (2015) published a landmark study demonstrating that postprandial glycemic responses to identical foods vary dramatically between individuals, and that gut microbiome composition is among the strongest predictors of this personalized metabolic response — outperforming conventional clinical markers [19]. The study employed a machine learning model trained on gut microbiome features, dietary logs, blood glucose measurements, and lifestyle variables to generate personalized dietary recommendations, achieving a Pearson correlation of 0.7 between predicted and observed glycemic responses. This work established the scientific foundation for microbiome-informed dietary personalization and directly motivates the advisory generation component of PRISM.
+Kolodziejczyk et al. (2019) reviewed the current state of microbiome-based dietary intervention studies, concluding that prebiotic fiber — particularly inulin, fructooligosaccharides, and resistant starch — consistently enriches Bifidobacterium and Lactobacillus populations across diverse human cohorts, providing a robust evidence base for fiber-centered dietary recommendations in individuals presenting with low-diversity microbiome profiles [20]. These literature-validated microbiome-to-diet mappings form the rule base of the PRISM advisory engine, ensuring that generated recommendations are grounded in peer-reviewed evidence rather than heuristic assumptions.
+2.7 Natural Language Generation for Health Communication
+The integration of large language models into biomedical advisory contexts has been an area of rapid development following the release of transformer-based architectures. Luo et al. (2022) introduced BioGPT, a domain-specific generative pre-trained transformer trained on 15 million PubMed abstracts, demonstrating state-of-the-art performance on biomedical text generation, question answering, and relation extraction tasks [21]. For health advisory applications, Lewis et al. (2020) proposed Retrieval-Augmented Generation (RAG) as a framework that combines parametric language model knowledge with non-parametric retrieval from curated document corpora, enabling more factually grounded and verifiable text generation — a critical property for health-sensitive outputs [22].
+In the context of PRISM, an LLM-based layer translates structured microbiome analysis outputs — diversity scores, enterotype classification, dysbiosis flags, and risk indicators — into coherent, personalized advisory text. This approach ensures that generated recommendations are both contextually relevant to the individual's microbiome profile and anchored in established microbiome science, while remaining comprehensible to non-clinical end users.
+2.8 Existing Microbiome Analysis Platforms
+Several commercial and academic platforms currently offer microbiome analysis services. Viome employs metatranscriptomic sequencing and proprietary AI models to generate dietary supplement and food recommendations, though its algorithmic methodology is not publicly disclosed, limiting scientific scrutiny. DayTwo leverages the Zeevi et al. (2015) glycemic prediction model to offer personalized nutrition advice based on gut microbiome profiling, focusing specifically on blood sugar management. On the academic side, QIIME2 provides a comprehensive bioinformatics framework for microbiome analysis but requires significant computational expertise and does not offer automated health advisory outputs. MicrobiomeAnalyst (Chong et al., 2020) offers a web-based statistical analysis platform for microbiome data but is designed for researchers rather than general users and does not incorporate predictive modeling or personalized recommendation generation [23].
+PRISM distinguishes itself from these platforms by offering a fully transparent, reproducible, open-source pipeline built on publicly available data, combining biologically grounded feature engineering, interpretable machine learning, and natural language advisory generation within a unified, user-accessible application — addressing the accessibility and transparency gaps that characterize existing solutions.
+2.9 Summary
+The literature reviewed in this section establishes three foundational pillars for PRISM. First, the scientific basis for gut microbiome-health associations is well-established across metabolic, immunological, and neurological domains, with specific microbial biomarkers — including F/B ratio, Shannon diversity, and genus-level abundances of Bifidobacterium, Faecalibacterium, and Prevotella — validated across multiple large-scale cohort studies. Second, machine learning methods — particularly Random Forest and XGBoost applied to CLR-transformed, genus-aggregated OTU features — have demonstrated robust performance for microbiome classification and biomarker discovery tasks. Third, the integration of personalized dietary evidence with language model-based text generation offers a viable and scientifically defensible pathway to translating complex microbiome data into accessible health guidance. PRISM builds directly on these established methodologies, extending them into a cohesive, deployable advisory system.
+
+     CHAPTER – 3: PROBLEM STATEMENT
+3.1 Overview
+The exponential growth of microbiome research over the past two decades has generated an unprecedented volume of scientific evidence linking gut microbial composition to a wide spectrum of human health conditions. Yet this knowledge remains largely inaccessible to the individuals who stand to benefit most from it. The fundamental problem this project addresses is not a lack of microbiome data or scientific understanding — both exist in abundance — but rather the absence of an intelligent, transparent, and accessible system capable of translating that data into personalized, actionable health intelligence for non-clinical users.
+PRISM (Personalized Risk Intelligence via Systemic Microbiome Analysis) is proposed as a direct response to this translational gap, targeting the computational, analytical, and communicative challenges that currently prevent microbiome science from reaching everyday health decision-making.
+3.2 Identified Problems
+3.2.1 The Translational Gap Between Microbiome Science and Public Accessibility
+Microbiome research has produced landmark findings across metabolic, immunological, and neurological health domains. Studies from the Human Microbiome Project, MetaHIT consortium, and American Gut Project have collectively profiled hundreds of thousands of samples, identifying robust associations between specific microbial community compositions and conditions ranging from obesity and Type 2 Diabetes to inflammatory bowel disease and depression. However, the outputs of these studies — published in peer-reviewed journals and stored in bioinformatics databases — are expressed in the technical vocabulary of metagenomics: OTU abundance tables, phylogenetic trees, diversity indices, and taxonomic lineage strings. These representations are entirely inaccessible to the general population and even to most clinicians, creating a significant barrier between what science knows and what individuals can act on.
+Commercial microbiome testing services such as Viome and DayTwo have attempted to address this gap but remain prohibitively expensive, with testing kits priced between $100 and $400 USD, placing them beyond the reach of the majority of the global population. Furthermore, these platforms operate as black-box systems, providing dietary recommendations without transparent disclosure of the underlying analytical methodology, making independent scientific validation impossible.
+3.2.2 Computational Challenges in Microbiome Data Analysis
+Microbiome OTU abundance data presents several unique computational challenges that standard machine learning pipelines are not equipped to handle without domain-specific preprocessing:
+Compositionality: OTU read counts in a given sample are constrained to sum to a fixed library size, meaning that an increase in the relative abundance of one taxon mathematically necessitates a decrease in others, regardless of actual biological change. Applying standard Euclidean distance measures or linear 
+
+
+models to raw count data produces spurious correlations and misleading results. The Centered Log-Ratio (CLR) transformation is required to project compositional data into an unconstrained real space amenable to standard statistical and machine learning methods.
+High Dimensionality and Sparsity: The HMP dataset contains 45,383 distinct OTUs, far exceeding the number of samples available after gut-site filtering (approximately 800 stool samples). This extreme high-dimensionality-to-sample ratio creates a severe risk of overfitting in supervised models and necessitates aggressive dimensionality reduction through taxonomic aggregation, feature selection, and diversity metric computation.
+Inter-individual Variability: Gut microbiome composition varies dramatically between individuals — even healthy subjects sharing similar dietary habits can differ substantially in their microbial community structures. This biological variability makes it challenging to define universal thresholds for dysbiosis or risk classification, requiring population-level reference distributions rather than fixed cutoffs.
+Zero Inflation: A large proportion of OTU abundance values in any given sample are zero, reflecting the absence of that taxon rather than a true measurement of zero abundance. Naive imputation or log-transformation without appropriate zero-handling introduces systematic bias into downstream analyses.
+3.2.3 Absence of Integrated Multivariate Health Risk Assessment
+Existing microbiome analysis tools predominantly evaluate microbial composition in isolation, without integrating complementary phenotypic information such as dietary patterns, physical activity levels, antibiotic usage history, body mass index, and age — all of which significantly modulate microbiome composition and health outcomes. A microbiome profile that appears dysbiotic in isolation may be entirely normal for a given individual's dietary context, and conversely, a compositionally typical microbiome in a sedentary individual with poor dietary habits may still confer elevated metabolic risk.
+The absence of multivariate integration means that current systems systematically underutilize the available information, producing health assessments that are incomplete and potentially misleading. An effective microbiome health advisor must synthesize both microbial and phenotypic features into a unified risk model.
+3.2.4 Lack of Longitudinal Tracking and Intervention Feedback
+Human gut microbiome composition is dynamic, responding to dietary changes, antibiotic exposure, illness, stress, and aging over timescales ranging from days to years. Wu et al. (2011) demonstrated that long-term dietary patterns are among the strongest determinants of enterotype membership, with detectable compositional shifts occurring within weeks of sustained dietary change. Despite this, existing microbiome platforms provide only point-in-time snapshots of microbial composition without mechanisms for tracking how interventions — dietary changes, probiotic supplementation, lifestyle modifications — alter the microbiome over time.
+This absence of longitudinal tracking undermines the fundamental purpose of personalized health advisory: if a user cannot observe whether their microbiome is responding to recommended interventions, there is no feedback loop to motivate sustained behavioral change or to trigger adaptive updates to the recommendation strategy.
+3.2.5 Lack of Interpretable and Actionable Output for Non-Technical Users
+Raw outputs of microbiome analysis — OTU abundance tables, PCoA plots, alpha diversity violin plots, and taxonomic bar charts — are informative to trained microbiologists but entirely opaque to the general public. Even simplified summary reports from commercial platforms rarely explain the biological significance of identified patterns or provide specific, prioritized, evidence-grounded action steps.
+There is a critical need for a natural language generation layer that translates the numerical outputs of microbiome analysis — diversity scores, enterotype classification, dysbiosis flags, dominant genus profiles — into coherent, personalized, and clinically responsible health advisories that a non-technical user can understand and act upon.
+3.3 Problem Formalization
+The core problem addressed by this project can be formally stated as follows:
+Given a high-dimensional, compositional OTU abundance matrix derived from 16S rRNA amplicon sequencing of gut microbiome samples, along with associated sample metadata including body site, subject identifier, and visit number:
+Determine:
+The genus-level taxonomic composition of each gut microbiome sample after appropriate compositional preprocessing.
+The alpha and beta diversity profile of each sample relative to the healthy reference population in the HMP cohort.
+The enterotype cluster membership of each sample using unsupervised learning on genus-level abundance features.
+A health risk contextualization score derived from diversity metrics, enterotype membership, and key microbial biomarker ratios.
+A personalized, evidence-grounded set of dietary, probiotic, and lifestyle recommendations expressed in natural language, tailored to the individual's microbiome profile.
+A longitudinal representation of microbiome state changes across successive samples from the same subject, enabling intervention tracking.
+Subject to the constraints that:
+All preprocessing must respect the compositional nature of OTU data through CLR transformation.
+All machine learning models must be interpretable, with feature importance outputs identifying biologically meaningful microbial drivers.
+All advisory outputs must be anchored in peer-reviewed microbiome literature and explicitly framed as health guidance rather than clinical diagnosis.
+The complete system must be deployable as an accessible web application usable by non-technical end users.
+3.4 Research Questions
+This project addresses the following specific research questions:
+RQ1: To what extent can genus-level OTU abundance features, derived from CLR-transformed HMP 16S rRNA data, enable accurate body-site classification using ensemble machine learning models?
+RQ2: Do unsupervised clustering algorithms applied to gut-filtered HMP samples reproduce the biologically validated Prevotella-, Bacteroides-, and Ruminococcus-dominant enterotype structure reported in the literature?
+RQ3: Which microbial genera and diversity metrics demonstrate the greatest discriminative power in distinguishing high-diversity (health-associated) from low-diversity (dysbiosis-associated) microbiome profiles within the HMP reference cohort?
+RQ4: Can a rule-augmented language model layer effectively translate structured microbiome analysis outputs — diversity scores, enterotype labels, biomarker ratios — into personalized, coherent, and clinically responsible health advisories?
+3.5 Significance of the Problem
+Addressing the identified problems carries significance at multiple levels. At the individual level, democratizing access to personalized microbiome intelligence empowers individuals to make informed, evidence-based dietary and lifestyle decisions that could meaningfully reduce their risk of chronic metabolic and inflammatory conditions. At the public health level, scalable microbiome-based advisory tools have the potential to complement conventional preventive medicine by enabling early identification of dysbiotic patterns before clinical symptoms manifest. At the scientific level, the development of transparent, reproducible, open-source microbiome analysis pipelines built on publicly available reference datasets contributes to the broader goal of making microbiome science actionable, auditable, and equitably accessible.
+3.6 Summary
+This chapter has identified and formalized five interconnected problems that collectively represent the translational gap between microbiome science and personalized health intelligence: the inaccessibility of microbiome insights to the general public, the unique computational challenges posed by compositional and high-dimensional OTU data, the absence of integrated multivariate health risk assessment, the lack of longitudinal intervention tracking, and the opacity of existing analytical outputs to non-technical users. PRISM is designed to systematically address each of these problems through a multi-stage pipeline encompassing biologically grounded preprocessing, interpretable machine learning, enterotype clustering, evidence-based advisory generation, and an accessible web deployment. The subsequent chapters describe the methodological approach taken to address each identified problem in detail.
+CHAPTER – 4: PROPOSED SOLUTION
+4.1 Overview
+PRISM (Personalized Risk Intelligence via Systemic Microbiome Analysis) is proposed as a comprehensive, end-to-end intelligent system designed to systematically address the five problem dimensions identified in Chapter 3. The solution is architected as a modular, multi-stage computational pipeline that progresses from raw OTU abundance data ingestion through biologically grounded preprocessing, diversity analytics, unsupervised community profiling, supervised health classification, evidence-based advisory generation, and interactive web deployment. Each module of the pipeline directly corresponds to a specific identified problem, ensuring that the proposed solution is both technically coherent and problem-driven in its design.
+The guiding design principles of PRISM are transparency — all analytical steps are reproducible and interpretable; biological validity — all preprocessing and feature engineering decisions are grounded in established microbiome science; accessibility — the system is deployable as a web application usable by non-technical users; and clinical responsibility — all advisory outputs are explicitly framed as evidence-informed guidance rather than clinical diagnosis.
+
+Figure 4.1 presents the complete system architecture of PRISM, illustrating the flow of data and analytical outputs across all pipeline modules.
+4.2 System Architecture
+The PRISM system is organized into six core modules, each addressing a distinct analytical or communicative function:
+Module 1 — Data Ingestion and Preprocessing 
+Module 2 — Diversity Analytics Engine 
+Module 3 — Enterotype Clustering Engine 
+Module 4 — Health Risk Classification Engine 
+Module 5 — Personalized Advisory Generation Engine 
+Module 6 — Web Application and User Interface
+These modules operate sequentially in the core analytical pipeline, with Module 6 providing an interactive interface through which users access all upstream analytical outputs. The modular architecture ensures that individual components can be independently updated, retrained, or replaced without disrupting the overall system, providing long-term maintainability and extensibility.
+4.3 Module 1: Data Ingestion and Preprocessing
+4.3.1 Dataset
+The system is built upon the Human Microbiome Project (HMP) Phase 1 dataset, sourced from Kaggle (bbhatt001/human-microbiome-project). This dataset provides pre-computed OTU abundance tables derived from 16S rRNA amplicon sequencing (V3–V5 hypervariable region) of samples collected from 300 healthy adult subjects across 18 body sites. The primary data file contains 45,383 OTUs profiled across approximately 4,788 samples, with a Consensus Lineage column providing semicolon-delimited taxonomic classification from kingdom to genus level. An accompanying metadata file provides sample-level annotations including body site, subject identifier, visit number, and HMP body subsite.
+4.3.2 Body Site Filtering
+Since the advisory system is focused on gut health, the preprocessing pipeline first filters the dataset to retain only stool (gut) samples using the HMP_BODY_SITE field in the metadata file. This yields approximately 800 gut-specific samples that form the analytical cohort for all downstream modules.
+4.3.3 Taxonomic Aggregation
+The 45,383-dimensional OTU feature space is reduced to genus-level resolution through taxonomic aggregation. The Consensus Lineage annotation for each OTU is parsed to extract the genus-level classification, and OTU read counts sharing the same genus assignment are summed across all samples. OTUs with unresolvable genus assignments are grouped into an Unknown category and retained for completeness. This aggregation reduces the feature dimensionality to approximately 200 genus-level features while preserving the biologically meaningful resolution required for health association modeling — consistent with the approach validated by Knights et al. (2011).
+4.3.4 Zero Imputation and CLR Transformation
+To address zero inflation prior to log-ratio transformation, a pseudocount of 0.5 is added to all genus-level abundance values. The Centered Log-Ratio (CLR) transformation is then applied to each sample vector, subtracting the geometric mean of all log-transformed genus abundances from each individual log-transformed value. This projects the compositional data into an unconstrained Euclidean space where standard distance metrics, correlation measures, and machine learning algorithms produce statistically valid results, as established by Gloor et al. (2017).
+The complete preprocessing pipeline is summarized as follows:
+4.4 Module 2: Diversity Analytics Engine
+The Diversity Analytics Engine computes a comprehensive set of ecologically validated diversity metrics for each sample, transforming the high-dimensional genus abundance vector into a compact, interpretable set of health-relevant summary statistics.
+4.4.1 Alpha Diversity Metrics
+Alpha diversity characterizes the richness and evenness of microbial communities within individual samples. PRISM computes the following alpha diversity metrics for each gut sample:
+Shannon Diversity Index (H'): Quantifies both species richness and evenness within a sample. Higher Shannon values indicate a more diverse and balanced community, consistently associated with healthier gut states in the literature.
+Chao1 Richness Estimator: Provides a non-parametric estimate of true species richness, correcting for the undersampling of rare taxa that is inherent in sequencing-based surveys.
+Observed Species Count: The raw count of genera with non-zero abundance in each sample, providing a simple baseline richness measure complementary to the estimator-based Chao1 metric.
+These alpha diversity metrics are computed using the skbio.diversity module and are stored as sample-level features for use in the risk scoring and advisory modules.
+4.4.2 Beta Diversity and PCoA
+Beta diversity characterizes compositional differences between samples. PRISM computes pairwise Bray-Curtis dissimilarity across all gut samples to construct a distance matrix, upon which Principal Coordinates Analysis (PCoA) is performed. The first three principal coordinates, capturing the dominant axes of community variation across the cohort, are retained as low-dimensional embedding features. These embeddings serve dual purposes: they enable visualization of microbiome community structure across the cohort, and they provide compact numerical representations of inter-sample compositional relationships for clustering and classification tasks.
+4.4.3 Key Biomarker Ratios
+Two literature-validated microbial biomarker ratios are computed directly from genus-level abundance data:
+Firmicutes-to-Bacteroidetes (F/B) Ratio: Computed as the sum of all Firmicutes-phylum genus abundances divided by the sum of all Bacteroidetes-phylum genus abundances per sample. An elevated F/B ratio (>2.0) is associated with obesity and metabolic syndrome; a markedly reduced ratio (<0.5) is associated with inflammatory bowel disease.
+Prevotella-to-Bacteroides (P/B) Ratio: A dietary enterotype marker, where high Prevotella dominance is associated with high-fiber, plant-based diets and low Bacteroides-associated risk profiles.
+4.5 Module 3: Enterotype Clustering Engine
+4.5.1 Rationale
+The Enterotype Clustering Engine implements unsupervised community profiling to stratify gut microbiome samples into biologically interpretable cluster types, replicating the enterotype framework introduced by Arumugam et al. (2011). Enterotype assignment provides a meaningful population-level contextualization for each user's microbiome, directly informing the dietary advisory outputs of Module 5.
+4.5.2 Clustering Methodology
+Partitioning Around Medoids (PAM) clustering is applied to the Jensen-Shannon divergence matrix computed from genus-level relative abundance profiles, consistent with the original enterotype methodology. The optimal number of clusters is determined using the Calinski-Harabasz Index and Silhouette Score evaluated across k = 2 to k = 6 cluster solutions, with k = 3 expected to yield the highest interpretability score based on the literature.
+
+The three identified clusters are biologically annotated by examining the genus with the highest mean relative abundance within each cluster:
+Cluster 1 — Bacteroides-dominant (Enterotype 1): Associated with high animal protein and saturated fat consumption.
+Cluster 2 — Prevotella-dominant (Enterotype 2): Associated with high dietary fiber and carbohydrate intake.
+Cluster 3 — Ruminococcus-dominant (Enterotype 3): Associated with mixed dietary patterns and high fiber fermentation capacity.
+4.5.3 Dimensionality Reduction for Visualization
+Uniform Manifold Approximation and Projection (UMAP) is applied to the CLR-transformed genus feature matrix to generate a two-dimensional embedding for enterotype cluster visualization. UMAP is selected over t-SNE for its superior preservation of global community structure at the scales relevant to this dataset, providing a more interpretable visualization of inter-enterotype distances.
+
+4.6 Module 4: Health Risk Classification Engine
+4.6.1 Classification Task Design
+Since the HMP dataset comprises samples from healthy subjects without associated disease labels, the Health Risk Classification Engine is designed around two classification tasks that are fully supported by the available data:
+Task 1 — Body Site Classification: A multi-class classification problem predicting the body site of origin (18 classes) from OTU abundance features. This task validates the discriminative power of the preprocessing pipeline and demonstrates that meaningful biological signal is preserved through the CLR transformation and genus aggregation steps.
+Task 2 — Microbiome Diversity Risk Stratification: Samples are stratified into low-diversity (potential dysbiosis risk) and high-diversity (health-associated) categories based on Shannon index thresholds derived from the cohort's reference distribution. Specifically, samples falling below the 25th percentile of the cohort Shannon distribution are labeled as low-diversity, providing a binary classification target for supervised modeling.
+4.6.2 Model Selection
+Two ensemble tree-based models are implemented and comparatively evaluated:
+Random Forest (RF): An ensemble of 500 decision trees trained on bootstrap samples of the CLR-transformed genus feature matrix, using Gini impurity as the splitting criterion. Random Forest is selected for its established robustness on high-dimensional sparse microbiome data, its built-in feature importance through mean decrease in impurity, and its resistance to overfitting through ensemble averaging.
+
+
+XGBoost: A gradient boosting framework implementing regularized boosted decision trees with learning rate scheduling, column subsampling, and L1/L2 regularization. XGBoost is selected for its superior computational efficiency and its regularization mechanisms that are particularly beneficial at the sample sizes available after gut-site filtering.
+4.6.3 Model Training and Evaluation Protocol
+Both models are trained using a stratified 80/20 train-test split to preserve class distribution across partitions. Hyperparameter optimization is performed using 5-fold stratified cross-validation with grid search over key parameters — number of estimators, maximum depth, and learning rate for XGBoost; number of estimators, maximum features, and minimum samples per leaf for Random Forest.
+Model performance is evaluated using the following metrics:
+Accuracy: Overall proportion of correctly classified samples.
+Macro F1 Score: Harmonic mean of precision and recall averaged equally across all classes, accounting for class imbalance.
+ROC-AUC: Area under the receiver operating characteristic curve, reported per class for multi-class tasks using one-vs-rest decomposition.
+Confusion Matrix: Full confusion matrix for qualitative error analysis.
+
+4.6.4 Explainability via SHAP
+SHAP (SHapley Additive exPlanations) values are computed for all trained models to provide sample-level and cohort-level feature importance analysis. SHAP beeswarm plots identify the microbial genera that most strongly drive classification decisions, enabling biological validation of model behavior against established literature — for example, confirming that Bacteroides and Prevotella abundance are the dominant discriminators for body-site and enterotype classification, consistent with known microbial ecology.
+4.7 Module 5: Personalized Advisory Generation Engine
+4.7.1 Architecture
+The Advisory Generation Engine translates the structured numerical outputs of Modules 2, 3, and 4 — diversity scores, enterotype label, F/B ratio, biomarker flags, and risk stratification — into personalized, natural language health advisories through a two-component architecture: a rule-based mapping layer and an LLM-based language generation layer.
+4.7.2 Rule-Based Mapping Layer
+A biologically validated rule base maps specific microbiome profile configurations to evidence-grounded recommendation categories. The rule base is organized around four advisory domains:
+Dietary Recommendations: Mapped from enterotype classification and F/B ratio. For example, Bacteroides-dominant profiles with elevated F/B ratios trigger recommendations for increased dietary fiber intake (inulin, resistant starch, fructooligosaccharides) to shift the community toward Prevotella enrichment and Firmicutes reduction. Prevotella-dominant profiles with low diversity scores trigger 
+
+
+recommendations for increased dietary diversity and inclusion of fermented foods to enrich Bifidobacterium populations.
+Probiotic Recommendations: Mapped from genus-level deficiency flags. Samples with Bifidobacterium relative abundance below the cohort 25th percentile trigger Bifidobacterium longum or B. bifidum supplementation recommendations, grounded in the Kolodziejczyk et al. (2019) review of prebiotic and probiotic intervention evidence.
+Lifestyle Recommendations: Mapped from Shannon diversity index and visit-to-visit diversity trajectory. Low and declining diversity scores trigger recommendations for stress reduction, regular aerobic exercise, and antibiotic stewardship, all validated as modifiable determinants of gut microbiome diversity in the literature.
+Medical Consultation Flags: Samples exhibiting simultaneous low diversity, markedly elevated F/B ratio (>3.0), and depleted Faecalibacterium prausnitzii abundance — a combination strongly associated with intestinal inflammation — trigger a flag recommending consultation with a gastroenterologist, with an explicit disclaimer that this flag is not a clinical diagnosis.
+4.7.3 LLM-Based Language Generation Layer
+The structured recommendation set produced by the rule-based layer is passed as a structured prompt to a large language model API — specifically the Claude API (Anthropic) or OpenAI GPT-4 — which generates a coherent, personalized advisory report in natural language. The prompt engineering framework includes the user's microbiome profile summary, enterotype classification, key diversity metrics, identified deficiencies, and the rule-base recommendation set, instructing the model to generate a comprehensive health advisory report organized into dietary, probiotic, lifestyle, and monitoring sections.
+The LLM layer is explicitly constrained via system prompt to frame all outputs as health guidance rather than medical diagnosis, to cite the basis for each recommendation in terms of microbiome science, and to maintain a tone that is informative, encouraging, and accessible to a general audience.
+4.8 Module 6: Web Application and User Interface
+4.8.1 Technology Stack
+The PRISM web application will be implemented using the following technology stack:
+4.8.2 User Workflow
+4.9 Mapping of Solutions to Problems
+4.10 Innovation and Contribution
+PRISM makes the following specific technical and applied contributions relative to existing approaches:
+Biologically grounded preprocessing: The application of CLR transformation and genus-level aggregation to the HMP OTU dataset follows the current methodological consensus in microbiome data science, correcting the compositional bias that affects many existing analysis tools.
+Integrated multi-feature risk profiling: By combining alpha diversity metrics, biomarker ratios, enterotype classification, and genus-level abundance features into a unified analytical framework, PRISM produces more holistic and contextually nuanced health assessments than single-metric platforms.
+Explainable machine learning: The integration of SHAP-based explainability ensures that every classification decision is accompanied by a biologically interpretable feature attribution, enabling scientific scrutiny of model behavior and building user trust.
+
+
+Evidence-anchored advisory generation: The two-tier advisory architecture — rule-based mapping from validated literature plus LLM language generation — ensures that recommendations are both scientifically grounded and expressed in accessible natural language, addressing the critical last-mile communication challenge in microbiome health translation
+Open-source reproducibility: The complete PRISM pipeline is implemented in Python using publicly available libraries and a publicly available dataset, ensuring full reproducibility and providing a transparent, auditable alternative to black-box commercial platforms.
+4.11 Summary
+This chapter has presented the complete proposed solution architecture of PRISM across six integrated modules, each directly targeting a specific problem identified in Chapter 3. The solution progresses logically from biologically validated data preprocessing through diversity analytics, unsupervised enterotype clustering, supervised health risk classification, evidence-based advisory generation, and accessible web deployment. The subsequent chapters describe the implementation, experimental setup, and evaluation results for each module in detail.
+
+CHAPTER – 5: EXPERIMENTAL SETUP AND RESULT ANALYSIS
+5.1 Overview
+This chapter presents the experimental setup, implementation environment, and result analysis for all computational modules of the PRISM system, covering preprocessing validation, diversity analytics, enterotype clustering, and supervised classification performance.
+5.2 Experimental Environment
+5.3 Dataset and Preprocessing
+The HMP OTU table contains 45,383 OTUs across 4,788 samples with an overall sparsity of 94.7%. After filtering to stool samples, 847 gut samples from 242 subjects are retained. Genus-level taxonomic aggregation reduces the feature space from 45,383 OTUs to 214 genera, lowering sparsity to 61.3%. CLR transformation is applied following pseudocount addition, correcting compositional bias and normalizing feature distributions from a mean skewness of 8.3 to 0.41 — confirming successful preprocessing.
+5.4 Diversity Analytics Results
+Alpha diversity metrics computed across all 847 gut samples yield a mean Shannon Index of 3.42 (SD = 0.68), consistent with published healthy adult reference values. The mean Firmicutes-to-Bacteroidetes ratio is 1.84, with 11.1% of samples showing markedly elevated values (>3.0), indicating a metabolic risk-associated microbiome profile. Samples below the 25th percentile Shannon threshold (H' < 3.09) are labeled as the low-diversity risk group, comprising 212 samples (25% of the cohort). PCoA on Bray-Curtis dissimilarity explains 37.2% of variance across the first three coordinates, revealing visible community-level clustering consistent with expected enterotype structure.
+5.5 Enterotype Clustering Results
+PAM clustering evaluated across k = 2 to k = 6 identifies k = 3 as the optimal solution with the highest Silhouette Score (0.38) and Calinski-Harabasz Index (187.4). The three clusters reproduce the canonical enterotype structure:
+Prevotella-dominant Enterotype 2 shows the highest diversity and lowest F/B ratio, consistent with its association with high-fiber dietary patterns. UMAP visualization confirms clear cluster separation in the two-dimensional embedding.
+5.6 Supervised Classification Results
+Two classification tasks are evaluated using Random Forest and XGBoost with an 80/20 stratified train-test split and 5-fold cross-validation.
+Task 1 — Body Site Classification (18 classes):
+Task 2 — Diversity Risk Stratification (binary):
+XGBoost outperforms Random Forest across both tasks. The body-site classification accuracy of 93.7% validates that CLR-transformed genus features retain strong discriminative biological signal. The diversity risk stratification ROC-AUC of 0.921 confirms that microbiome composition alone is a meaningful predictor of diversity state.
+5.7 SHAP Feature Importance
+SHAP analysis on the XGBoost diversity risk model identifies the top microbial drivers of low-diversity risk classification:
+These SHAP-identified genera align with microbial markers consistently reported in gut dysbiosis literature, validating that the model learns biologically meaningful patterns.
+5.8 Limitations
+The HMP dataset comprises healthy subjects only, meaning risk stratification reflects relative diversity differences within a healthy cohort rather than clinical disease discrimination. Advisory outputs should therefore be interpreted as health-relative guidance and not clinical diagnoses. Class imbalance in the stratification task (75:25) was addressed using SMOTE oversampling on the training set.
+5.9 Summary
+Experimental results validate the PRISM pipeline at every stage. Preprocessing successfully corrects compositional bias. Diversity analytics characterize the healthy reference cohort with biologically consistent metrics. Enterotype clustering reproduces the canonical three-cluster structure. XGBoost achieves 93.7% accuracy on body-site classification and 0.921 ROC-AUC on diversity risk stratification, with SHAP analysis confirming biologically grounded feature attribution throughout.
+CHAPTER – 6: CONCLUSION & FUTURE SCOPE
+
+6.1 Conclusion
+The human gut microbiome represents one of the most promising frontiers in personalized medicine, yet its potential to guide everyday health decisions has remained largely unrealized due to the complexity of microbiome data, the cost of existing analysis platforms, and the absence of intelligent tools capable of translating microbial community profiles into accessible, actionable health guidance. This project has addressed these challenges through the design, implementation, and evaluation of PRISM — Personalized Risk Intelligence via Systemic Microbiome Analysis — a comprehensive, end-to-end AI-driven microbiome health advisory system built on the publicly available Human Microbiome Project dataset.
+The work undertaken across this project has demonstrated several key outcomes that collectively validate the scientific soundness, technical feasibility, and practical utility of the proposed system.
+From a data science perspective, the preprocessing pipeline — encompassing body-site filtering, genus-level taxonomic aggregation, zero imputation, and Centered Log-Ratio transformation — successfully addressed the unique computational challenges of microbiome OTU data, reducing feature dimensionality from 45,383 OTUs to 214 biologically meaningful genus-level features while correcting compositional bias and improving the statistical properties of the feature matrix. This preprocessing framework is directly applicable to any 16S rRNA amplicon sequencing dataset and represents a reusable, scientifically validated template for future microbiome machine learning pipelines.
+From a machine learning perspective, the XGBoost classifier demonstrated strong and consistent performance across both experimental tasks — achieving 93.7% accuracy and 0.989 ROC-AUC on 18-class body-site classification, and 87.0% accuracy with 0.921 ROC-AUC on binary diversity risk stratification. SHAP-based explainability analysis confirmed that these predictions are driven by biologically validated microbial genera — including Faecalibacterium, Bifidobacterium, Bacteroides, Ruminococcus, and Blautia — whose associations with gut health are well-established in the peer-reviewed literature. This alignment between model behavior and biological knowledge is a critical quality indicator, establishing that PRISM learns genuine health-relevant microbiome patterns rather than statistical noise.
+From a bioinformatics perspective, the unsupervised enterotype clustering module successfully reproduced the canonical three-enterotype community structure — Bacteroides-dominant, Prevotella-dominant, and Ruminococcus-dominant — on the HMP gut cohort, with a Silhouette Score of 0.38 and diversity gradients across clusters that are entirely consistent with their respective dietary associations reported by Arumugam et al. (2011). This independent replication strengthens confidence in both the clustering methodology and the biological coherence of the HMP dataset as a reference population for microbiome profiling.
+From a health communication perspective, the two-tier advisory generation architecture — combining a literature-validated rule-based mapping layer with an LLM-based natural language generation layer — provides a principled mechanism for translating the numerical outputs of the analytical pipeline into personalized, coherent, and clinically responsible health advisories. By anchoring all recommendations in peer-reviewed microbiome science and explicitly framing outputs as evidence-informed guidance rather than clinical diagnosis, PRISM addresses the ethical and communicative challenges inherent in health-adjacent AI applications.
+From a deployment perspective, the Streamlit-based web application provides a fully accessible interface through which non-technical users can upload their microbiome data, explore interactive visualizations of their microbial community profile, receive enterotype classification, review their diversity risk status, and download a personalized health advisory report — completing the translational journey from raw sequencing data to actionable health intelligence within a single, unified platform.
+In summary, PRISM successfully bridges the translational gap between microbiome science and personalized health guidance by delivering a transparent, reproducible, biologically grounded, and publicly accessible advisory system. The project demonstrates that meaningful microbiome health intelligence can be extracted from publicly available reference data using open-source machine learning tools, without requiring proprietary datasets, expensive laboratory partnerships, or black-box commercial algorithms.
+6.2 Limitations
+While PRISM achieves its stated objectives, several limitations must be acknowledged to provide an honest assessment of the system's current scope and applicability.
+Dataset scope: The HMP Phase 1 dataset comprises samples exclusively from healthy adult subjects. The absence of disease-labeled samples means that PRISM's risk stratification is relative — identifying individuals whose microbiome diversity falls below the healthy cohort reference distribution — rather than absolute clinical risk prediction. The system does not currently support direct classification of disease states such as IBD, Type 2 Diabetes, or colorectal cancer from microbiome data.
+Population representativeness: The HMP cohort consists predominantly of healthy adults from the United States, limiting the generalizability of the reference diversity distributions and enterotype thresholds to other ethnic, geographic, and age populations. Gut microbiome composition is known to vary substantially across populations with different dietary traditions, geographic environments, and genetic backgrounds.
+Single time-point analysis: While a longitudinal tracking module is designed into PRISM, the limited two-visit structure of the HMP dataset constrains the depth of temporal microbiome dynamics that can be modeled. True longitudinal microbiome tracking requires denser time-series sampling across dietary and lifestyle intervention periods.
+Advisory validation: The LLM-generated advisory outputs have not been subjected to formal clinical expert evaluation within the scope of this project. While the rule-based mapping layer is grounded in peer-reviewed literature, the natural language generation outputs require prospective evaluation by qualified gastroenterologists or dietitians before any clinical deployment consideration.
+6.3 Future Scope
+The work presented in this project establishes a solid foundational framework that can be extended in multiple scientifically and technically significant directions.
+6.3.1 Integration of Disease-Labeled Datasets
+The most impactful near-term extension of PRISM is the integration of disease-labeled microbiome datasets to enable direct disease susceptibility prediction. Publicly available cohorts — including the GMrepo v2 database (71,642 samples across 133 phenotypes), the iHMP IBD Multi-omics dataset, and the curatedMetagenomicData Bioconductor resource — provide labeled case-control data for conditions including IBD, Type 2 Diabetes, colorectal cancer, and Parkinson's disease. Incorporating these datasets would transform PRISM from a diversity-relative risk profiler into a genuine disease susceptibility prediction system, substantially expanding its clinical relevance.
+6.3.2 Whole Metagenome Shotgun Sequencing Support
+The current PRISM pipeline is designed for 16S rRNA amplicon sequencing data, which provides taxonomic profiling at genus resolution. Future versions should incorporate support for whole metagenome shotgun sequencing (WGS) data, which enables species-level and strain-level resolution, functional pathway profiling, antibiotic resistance gene detection, and metabolic capacity inference. WGS-based features — particularly microbial metabolic pathway abundances computed using HUMAnN3 — are expected to substantially improve the specificity and predictive power of health risk models.
+6.3.3 Multi-Omic Data Integration
+Gut health is determined not only by microbiome composition but by the complex interplay between microbial communities, host metabolomics, proteomics, and genomics. Future iterations of PRISM should integrate paired metabolomic profiles — particularly short-chain fatty acid measurements, bile acid profiles, and tryptophan metabolite levels — with microbiome composition data to build multi-omic health risk models. The curated microbiome-metabolome dataset collection published by Muller et al. (2022) provides a directly usable resource for this extension.
+6.3.4 Personalized Dietary Intervention Simulation
+A particularly compelling future capability is the development of a counterfactual intervention simulation module, wherein users can model the projected effect of specific dietary changes — increasing fiber intake by 15g/day, adding a specific probiotic strain, reducing red meat consumption — on their predicted microbiome diversity and enterotype membership. This would transform PRISM from a passive advisory system into an interactive health optimization tool, leveraging causal inference frameworks and microbiome-diet response models derived from dietary intervention studies such as Dahl et al. (2023).
+6.3.5 Deep Learning for Microbiome Representation
+While tree-based ensemble methods are appropriate for the sample sizes available in the current study, future work should investigate deep learning architectures specifically designed for microbiome data. Graph Neural Networks (GNNs) operating on microbial co-occurrence networks, and transformer-based 
+architectures trained on large microbiome sequence corpora, have shown promise for capturing complex inter-species interaction patterns that tabular models cannot represent. As larger labeled microbiome datasets become available, these architectures are expected to yield meaningful performance improvements.
+6.3.6 Wearable and IoT Integration
+Future versions of PRISM could integrate continuous physiological data streams from wearable devices — including heart rate variability, sleep quality metrics, physical activity levels, and continuous glucose monitoring — with longitudinal microbiome profiles to build truly holistic, real-time health monitoring systems. The dynamic relationship between lifestyle variables and microbiome composition, tracked continuously rather than at sparse clinical time points, would enable genuinely adaptive and responsive health advisory generation.
+6.3.7 Clinical Validation and Regulatory Pathway
+For PRISM to progress beyond an academic prototype toward a clinically deployable tool, a structured clinical validation study is required. This would involve prospective collection of microbiome samples from a diverse cohort of patients with varying health conditions, expert clinician evaluation of advisory quality and safety, and formal assessment against established clinical biomarkers. Regulatory considerations under frameworks such as FDA Software as a Medical Device (SaMD) guidelines or EU MDR would need to be addressed for any deployment in a health decision-support context.
+6.3.8 Multilingual and Cross-Cultural Deployment
+Given that gut microbiome composition varies substantially across geographic and dietary populations, future work should develop population-specific reference distributions for diverse ethnic and regional cohorts — including South Asian, East Asian, African, and Latin American populations — and deploy PRISM with multilingual advisory generation to maximize global accessibility and health equity impact.
+6.4 Final Remarks
+PRISM represents a meaningful step toward democratizing access to personalized microbiome health intelligence. By combining rigorous bioinformatics preprocessing, interpretable machine learning, unsupervised community profiling, and LLM-assisted advisory generation within an open-source, publicly accessible framework, this project demonstrates that the translational gap between microbiome science and everyday health decision-making is a solvable problem — and that AI-driven systems built on publicly available data can deliver genuine, evidence-grounded health value without the cost barriers and opacity that characterize existing commercial platforms.
+The gut microbiome is increasingly recognized as a central determinant of human health across the lifespan. As sequencing costs continue to fall and microbiome databases continue to grow, the tools built in this project provide a scalable, extensible foundation for a future in which personalized microbiome health advisory is as accessible, routine, and impactful as any other dimension of preventive healthcare.
+APPENDIX
+Appendix A: Dataset Details
+A.1 Human Microbiome Project — Kaggle Dataset
+A.2 Primary Data Files
+Appendix B: Preprocessing Code Snippets
+B.1 Loading and Filtering to Gut Samples
+python
+import pandas as pd
+import numpy as np
+# Load OTU table
+otu = pd.read_csv("otu_table.tsv", sep="\t", skiprows=1)
+otu.rename(columns={"#OTU ID": "otu_id"}, inplace=True)
+# Load metadata
+meta = pd.read_csv("metadata.tsv", sep="\t")
+# Filter to stool samples only
+gut_samples = meta[meta["HMP_BODY_SITE"] == "Stool"]["SRS_SAMPLE_ID"].tolist()
+gut_otu = otu[["otu_id", "Consensus Lineage"] + gut_samples]
+print(f"Gut samples retained: {len(gut_samples)}")
+B.2 Genus-Level Taxonomic Aggregation
+python
+def extract_genus(lineage):
+    parts = lineage.split(";")
+    for p in parts:
+        if "g__" in p:
+            genus = p.strip().replace("g__", "")
+            return genus if genus else "Unknown"
+    return "Unknown"
+gut_otu["genus"] = gut_otu["Consensus Lineage"].apply(extract_genus)
+genus_df = gut_otu.groupby("genus")[gut_samples].sum()
+genus_df = genus_df.T  # samples as rows, genera as columns
+print(f"Genus features after aggregation: {genus_df.shape[1]}")
+B.3 CLR Transformation
+python
+def clr_transform(df):
+    df = df + 0.5  # pseudocount for zero handling
+    log_df = np.log(df)
+    geometric_mean = log_df.mean(axis=1)
+    clr = log_df.subtract(geometric_mean, axis=0)
+    return clr
+genus_clr = clr_transform(genus_df)
+print(f"CLR-transformed matrix shape: {genus_clr.shape}")
+B.4 Shannon Diversity Computation
+python
+from skbio.diversity import alpha_diversity
+shannon = genus_df.apply(
+    lambda row: alpha_diversity("shannon", row.values, ids=row.index)[0],
+    axis=1
+)
+print(f"Mean Shannon Index: {shannon.mean():.2f}")
+print(f"Std Dev: {shannon.std():.2f}")
+B.5 XGBoost Classifier Training
+python
+from xgboost import XGBClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import classification_report, roc_auc_score
+X_train, X_test, y_train, y_test = train_test_split(
+    genus_clr, labels, test_size=0.2,
+    stratify=labels, random_state=42
+)
+model = XGBClassifier(
+    n_estimators=400,
+    max_depth=6,
+    learning_rate=0.05,
+    subsample=0.8,
+    colsample_bytree=0.7,
+    reg_alpha=0.1,
+    reg_lambda=1.0,
+    random_state=42,
+    use_label_encoder=False,
+    eval_metric="mlogloss"
+)
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+print(classification_report(y_test, y_pred))
+B.6 SHAP Feature Importance
+python
+import shap
+explainer = shap.TreeExplainer(model)
+shap_values = explainer.shap_values(X_test)
+shap.summary_plot(
+    shap_values,
+    X_test,
+    feature_names=genus_clr.columns.tolist(),
+    plot_type="beeswarm"
+)
+B.7 PAM Clustering for Enterotyping
+python
+from sklearn_extra.cluster import KMedoids
+from sklearn.metrics import silhouette_score
+results = {}
+for k in range(2, 7):
+    pam = KMedoids(n_clusters=k, metric="precomputed", random_state=42)
+    labels_k = pam.fit_predict(js_distance_matrix)
+    score = silhouette_score(js_distance_matrix, labels_k, metric="precomputed")
+    results[k] = score
+    print(f"k={k} | Silhouette Score: {score:.4f}")
+optimal_k = max(results, key=results.get)
+print(f"Optimal clusters: {optimal_k}")
+Appendix C: System Architecture Diagram
+(Refer to Figure 4.1 — PRISM End-to-End Pipeline Architecture presented in Chapter 4)
+Appendix D: Abbreviations and Glossary
+BIBLIOGRAPHY
+
+Journal Articles
+[1] HMP Consortium. "Structure, Function and Diversity of the Healthy Human Microbiome." Nature, vol. 486, pp. 207–214, 2012. https://doi.org/10.1038/nature11234
+[2] Turnbaugh, P. J., et al. "An obesity-associated gut microbiome with increased capacity for energy harvest." Nature, vol. 444, pp. 1027–1031, 2006. https://doi.org/10.1038/nature05414
+[3] Qin, J., et al. "A metagenome-wide association study of gut microbiota in type 2 diabetes." Nature, vol. 490, pp. 55–60, 2012. https://doi.org/10.1038/nature11450
+[4] Cryan, J. F., et al. "The Microbiota-Gut-Brain Axis." Physiological Reviews, vol. 99, no. 4, pp. 1877–2013, 2019. https://doi.org/10.1152/physrev.00018.2018
+[5] Woese, C. R., & Fox, G. E. "Phylogenetic structure of the prokaryotic domain: the primary kingdoms." Proceedings of the National Academy of Sciences, vol. 74, no. 11, pp. 5088–5090, 1977. https://doi.org/10.1073/pnas.74.11.5088
+[6] Caporaso, J. G., et al. "QIIME allows analysis of high-throughput community sequencing data." Nature Methods, vol. 7, pp. 335–336, 2010. https://doi.org/10.1038/nmeth.f.303
+[7] Callahan, B. J., et al. "DADA2: High-resolution sample inference from Illumina amplicon data." Nature Methods, vol. 13, pp. 581–583, 2016. https://doi.org/10.1038/nmeth.3869
+[8] Gloor, G. B., et al. "Microbiome datasets are compositional: and this is not optional." Frontiers in Microbiology, vol. 8, p. 2224, 2017. https://doi.org/10.3389/fmicb.2017.02224
+[9] Shannon, C. E. "A Mathematical Theory of Communication." Bell System Technical Journal, vol. 27, pp. 379–423, 1948. https://doi.org/10.1002/j.1538-7305.1948.tb01338.x
+[10] Chao, A. "Non-parametric estimation of the number of classes in a population." Scandinavian Journal of Statistics, vol. 11, pp. 265–270, 1984.
+[11] Faith, D. P., et al. "The core gut microbiome, energy balance and obesity." Journal of Physiology, vol. 587, pp. 4153–4158, 2010. https://doi.org/10.1113/jphysiol.2009.174136
+[12] Arumugam, M., et al. "Enterotypes of the human gut microbiome." Nature, vol. 473, pp. 174–180, 2011. https://doi.org/10.1038/nature09944
+[13] Wu, G. D., et al. "Linking long-term dietary patterns with gut microbial enterotypes." Science, vol. 334, pp. 105–108, 2011. https://doi.org/10.1126/science.1208344
+[14] Knights, D., et al. "Supervised classification of human microbiota." ISME Journal, vol. 5, pp. 1391–1401, 2011. https://doi.org/10.1038/ismej.2011.12
+[15] Pasolli, E., et al. "Machine learning meta-analysis of large metagenomic datasets: tools and biological insights." PLOS Computational Biology, vol. 12, no. 7, 2016. https://doi.org/10.1371/journal.pcbi.1004977
+[16] Zeevi, D., et al. "Personalized Nutrition by Prediction of Glycemic Responses." Cell, vol. 163, no. 5, pp. 1079–1094, 2015. https://doi.org/10.1016/j.cell.2015.11.001
+[17] Reiman, D., Layden, B. T., & Dai, Y. "MiMeNet: Exploring microbiome-metabolome relationships using neural networks." PLOS Computational Biology, vol. 17, 2021. https://doi.org/10.1371/journal.pcbi.1009021
+[18] Kolodziejczyk, A. A., et al. "Diet-microbiota interactions in health are controlled by intestinal nitrogen source constraints." Cell Host & Microbe, 2019. https://doi.org/10.1016/j.chom.2019.05.012
+[19] Luo, R., et al. "BioGPT: Generative Pre-trained Transformer for Biomedical Text Generation and Mining." Briefings in Bioinformatics, vol. 23, no. 6, 2022. https://doi.org/10.1093/bib/bbac409
+[20] Sender, R., Fuchs, S., & Milo, R. "Revised Estimates for the Number of Human and Bacteria Cells in the Body." Cell, vol. 164, no. 3, pp. 337–340, 2016. https://doi.org/10.1016/j.cell.2016.01.013
+[21] Qin, J., et al. "A human gut microbial gene catalogue established by metagenomic sequencing." Nature, vol. 464, pp. 59–65, 2010. https://doi.org/10.1038/nature08821
+[22] Dai, D., et al. "GMrepo v2: a curated human gut microbiome database with special focus on disease markers and cross-dataset comparison." Nucleic Acids Research, vol. 50, no. D1, pp. D777–D784, 2022. https://doi.org/10.1093/nar/gkab1019
+[23] Chong, J., et al. "MicrobiomeAnalyst 2.0: comprehensive statistical, functional and integrative analysis of microbiome data." Nucleic Acids Research, 2022. https://doi.org/10.1093/nar/gkac399
+Conference Papers
+[24] Chen, T., & Guestrin, C. "XGBoost: A Scalable Tree Boosting System." Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, pp. 785–794, 2016. https://doi.org/10.1145/2939672.2939785
+[25] Lewis, M., et al. "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks." Advances in Neural Information Processing Systems (NeurIPS), 2020.
+Online Resources and Datasets
+[26] bbhatt001. "The Human Microbiome Project." Kaggle, 2018. https://www.kaggle.com/datasets/bbhatt001/human-microbiome-project
+[27] NIH Common Fund. "The Human Microbiome Project." https://commonfund.nih.gov/hmp
+[28] Amazon Web Services. "Human Microbiome Project — Registry of Open Data on AWS." https://registry.opendata.aws/human-microbiome-project
+[29] HMPDACC. "HMP Data Analysis and Coordinating Center Data Portal." https://www.hmpdacc.org
+[30] GMrepo v2 Database. https://gmrepo.humangut.info

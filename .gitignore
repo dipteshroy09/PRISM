@@ -1,0 +1,24 @@
+# Environments
+.venv/
+venv/
+env/
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+
+# Logs
+*.log
+pipeline_output.txt
+
+# Do not ignore data and models since this is a demonstration repo,
+# and they might be required for the pipeline to run out of the box.

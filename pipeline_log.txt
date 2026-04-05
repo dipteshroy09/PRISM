@@ -1,0 +1,368 @@
+
+    ============================================================
+    |                                                          |
+    |   PRISM                                                  |
+    |   Personalized Risk Intelligence via                     |
+    |   Systemic Microbiome Analysis                           |
+    |                                                          |
+    ============================================================
+    
+
+ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê
+  RUNNING MODULE 1: Data Ingestion & Preprocessing
+ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê
+============================================================
+PRISM Module 1: Data Ingestion & Preprocessing
+============================================================
+[Preprocessing] Loading OTU table...
+  Loaded: 222 OTUs ├ù 2397 samples
+[Preprocessing] Loading metadata...
+  Loaded: 2397 samples with columns: ['SRS_SAMPLE_ID', 'HMP_BODY_SITE', 'HMP_BODY_SUBSITE', 'SUBJECT_ID', 'VISITNO']
+[Preprocessing] Filtering to Stool samples...
+  Retained: 847 samples from Stool
+[Preprocessing] Aggregating to genus level...
+  Genus features after aggregation: 41
+  Sample count: 847
+  Sparsity: 42.4%
+[Preprocessing] Applying CLR transformation (pseudocount=0.5)...
+  CLR matrix shape: (847, 41)
+  Mean skewness before CLR: 5.32
+  Mean skewness after CLR:  0.80
+
+[Preprocessing] Saved processed data to C:\Users\DIPTESH-PC\OneDrive\Documents\PRISM\src\..\data\processed
+
+[Preprocessing] Processing full dataset for body-site classification...
+[Preprocessing] Aggregating to genus level...
+  Genus features after aggregation: 41
+  Sample count: 2397
+  Sparsity: 49.8%
+[Preprocessing] Applying CLR transformation (pseudocount=0.5)...
+  CLR matrix shape: (2397, 41)
+  Mean skewness before CLR: 5.31
+  Mean skewness after CLR:  1.21
+  Saved full-dataset CLR matrix: (2397, 41)
+
+============================================================
+Preprocessing complete!
+============================================================
+
+
+ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê
+  RUNNING MODULE 2: Diversity Analytics Engine
+ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê
+============================================================
+PRISM Module 2: Diversity Analytics Engine
+============================================================
+
+[Diversity] Computing alpha diversity metrics...
+  Shannon Index ΓÇö Mean: 1.14, Std: 0.51
+  Chao1 ΓÇö Mean: 25.1
+  Observed Species ΓÇö Mean: 23.6
+
+[Diversity] Computing biomarker ratios...
+  F/B Ratio ΓÇö Mean: 3.79, Elevated (>3.0): 224 (26.4%)
+
+[Diversity] Labeling diversity risk categories...
+  Shannon 25th percentile threshold: 0.79
+  Low-diversity (risk) samples: 212 (25.0%)
+[Diversity] Computing Bray-Curtis dissimilarity matrix...
+  Distance matrix: (847, 847)
+[Diversity] Computing PCoA (3 components)...
+  Variance explained by 3 PCoA axes: 49.2%
+
+[Diversity] Saved to C:\Users\DIPTESH-PC\OneDrive\Documents\PRISM\src\..\data\processed
+
+============================================================
+Diversity analytics complete!
+============================================================
+
+
+ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê
+  RUNNING MODULE 3: Enterotype Clustering Engine
+ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê
+============================================================
+PRISM Module 3: Enterotype Clustering Engine
+============================================================
+[Enterotyping] Computing Jensen-Shannon distance matrix...
+  Distance matrix shape: (847, 847)
+[Enterotyping] Evaluating cluster solutions (k=2 to k=6)...
+  k=2 | Silhouette: 0.3514 | Calinski-Harabasz: 1034.0
+  k=3 | Silhouette: 0.3661 | Calinski-Harabasz: 925.6
+  k=4 | Silhouette: 0.2699 | Calinski-Harabasz: 923.9
+  k=5 | Silhouette: 0.2071 | Calinski-Harabasz: 886.6
+  k=6 | Silhouette: 0.2397 | Calinski-Harabasz: 887.5
+  ΓåÆ Optimal k: 3 (Silhouette: 0.3661)
+[Enterotyping] Annotating enterotype clusters...
+  Cluster 0: Faecalibacterium-dominant (361 samples, mean abundance: 28342.3)
+  Cluster 1: Bacteroides-dominant (371 samples, mean abundance: 286152.0)
+  Cluster 2: Prevotella-dominant (115 samples, mean abundance: 226127.5)
+[Enterotyping] Computing 2D embedding...
+  UMAP not available, falling back to MDS...
+  MDS embedding shape: (847, 2)
+
+[Enterotyping] Enterotype summary:
+  Enterotype_Bacteroides: 371 samples
+  Enterotype_Faecalibacterium: 361 samples
+  Enterotype_Prevotella: 115 samples
+
+[Enterotyping] Saved to C:\Users\DIPTESH-PC\OneDrive\Documents\PRISM\src\..\data\processed
+
+============================================================
+Enterotype clustering complete!
+============================================================
+
+
+ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê
+  RUNNING MODULE 4: Health Risk Classification Engine
+ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê
+============================================================
+PRISM Module 4: Health Risk Classification Engine
+============================================================
+
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+Task 1: Body-Site Classification
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+  Features: (2397, 41)
+  Classes: 6 ΓåÆ ['Anterior_nares', 'Buccal_mucosa', 'Posterior_fornix', 'Stool', 'Supragingival_plaque', 'Tongue_dorsum']
+
+  Training Random Forest (500 trees)...
+    Accuracy: 1.000
+    Macro F1: 1.000
+    ROC-AUC:  1.000
+
+  Training XGBoost (400 trees)...
+    Accuracy: 1.000
+    Macro F1: 1.000
+    ROC-AUC:  1.000
+
+  Saved RF model to C:\Users\DIPTESH-PC\OneDrive\Documents\PRISM\src\..\models/rf_bodysite.pkl
+  Saved XGBoost model to C:\Users\DIPTESH-PC\OneDrive\Documents\PRISM\src\..\models/xgb_bodysite.pkl
+
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+Task 2: Diversity Risk Stratification (Binary)
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+  Features: (847, 46)
+  Class distribution: Normal=635, Risk=212
+  After oversampling: 1016 training samples
+
+  Training Random Forest...
+    Accuracy: 1.000
+    F1 Score: 1.000
+    ROC-AUC:  1.000
+
+  Training XGBoost...
+    Accuracy: 1.000
+    F1 Score: 1.000
+    ROC-AUC:  1.000
+
+  Saved XGBoost risk model to C:\Users\DIPTESH-PC\OneDrive\Documents\PRISM\src\..\models/xgb_risk.pkl
+
+  Computing SHAP feature importance...
+
+  Top 15 SHAP Features (Risk Classification):
+    shannon_index                  ΓåÆ 5.0347
+    fb_ratio                       ΓåÆ 0.8845
+    Bacteroides                    ΓåÆ 0.1921
+    Faecalibacterium               ΓåÆ 0.1417
+    pb_ratio                       ΓåÆ 0.1053
+    Prevotella                     ΓåÆ 0.0562
+    Capnocytophaga                 ΓåÆ 0.0183
+    Collinsella                    ΓåÆ 0.0169
+    chao1                          ΓåÆ 0.0148
+    Desulfovibrio                  ΓåÆ 0.0142
+    Anaerostipes                   ΓåÆ 0.0130
+    observed_species               ΓåÆ 0.0124
+    Blautia                        ΓåÆ 0.0121
+    Gardnerella                    ΓåÆ 0.0108
+    Actinomyces                    ΓåÆ 0.0097
+
+============================================================
+CLASSIFICATION SUMMARY
+============================================================
+
+Task 1 ΓÇö Body-Site Classification:
+  RF: Acc=1.000, F1=1.000, AUC=1.000
+  XGBoost: Acc=1.000, F1=1.000, AUC=1.000
+
+Task 2 ΓÇö Diversity Risk Stratification:
+  RF: Acc=1.000, F1=1.000, AUC=1.000
+  XGBoost: Acc=1.000, F1=1.000, AUC=1.000
+
+============================================================
+Classification complete!
+============================================================
+
+
+ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê
+  RUNNING MODULE 5: Advisory Generation Engine
+ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê
+============================================================
+PRISM Module 5: Advisory Generation Demo
+============================================================
+
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+Sample: SRS700000
+============================================================
+PRISM ΓÇö Personalized Microbiome Health Advisory
+============================================================
+
+ΓöÇΓöÇ YOUR MICROBIOME PROFILE ΓöÇΓöÇ
+  Enterotype: Enterotype_Bacteroides
+  Shannon Diversity: 0.37
+  F/B Ratio: 0.07
+  Risk Level: High
+
+ΓöÇΓöÇ DIETARY RECOMMENDATIONS ΓöÇΓöÇ
+
+  [Medium] Reduce processed meat and saturated fat intake
+  Bacteroides-dominant profiles are associated with high animal protein and fat consumption. Shifting toward plant-based protein sources may improve microbial diversity.
+  ≡ƒôÜ Evidence: Wu et al. (2011)
+
+ΓöÇΓöÇ PROBIOTIC RECOMMENDATIONS ΓöÇΓöÇ
+
+  [High] Consider Bifidobacterium supplementation
+  Your Bifidobacterium levels are below the 25th percentile of the reference population. Consider B. longum or B. bifidum supplementation. Prebiotic fiber (inulin, GOS) also promotes Bifidobacterium growth.
+  ≡ƒôÜ Evidence: Kolodziejczyk et al. (2019)
+
+  [Medium] Support Faecalibacterium prausnitzii through diet
+  Low F. prausnitzii is associated with intestinal inflammation. Increase butyrate-producing fiber intake (resistant starch, pectin). Direct supplementation is not yet commercially available.
+  ≡ƒôÜ Evidence: Qin et al. (2012)
+
+ΓöÇΓöÇ LIFESTYLE RECOMMENDATIONS ΓöÇΓöÇ
+
+  [High] Prioritize stress reduction and sleep quality
+  Low microbiome diversity is strongly associated with chronic stress and poor sleep. Practice stress-reduction techniques (meditation, yoga, deep breathing) and aim for 7-9 hours of quality sleep.
+  ≡ƒôÜ Evidence: Cryan et al. (2019)
+
+  [High] Engage in regular moderate aerobic exercise
+  150+ minutes per week of moderate aerobic exercise has been shown to increase gut microbiome diversity and beneficial bacterial populations.
+  ≡ƒôÜ Evidence: HMP Consortium (2012)
+
+  [Medium] Practice antibiotic stewardship
+  Avoid unnecessary antibiotic use. When antibiotics are medically necessary, consider concurrent probiotic supplementation and post-course microbiome restoration through dietary diversity.
+  ≡ƒôÜ Evidence: General microbiome literature consensus
+
+ΓöÇΓöÇ MEDICAL FLAGS ΓöÇΓöÇ
+
+  [Advisory] Monitor microbiome diversity over time
+  Your diversity metrics fall below the healthy reference range. Consider retesting in 3-6 months after implementing dietary changes to track improvement.
+  ≡ƒôÜ Evidence: Wu et al. (2011)
+
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+DISCLAIMER: This advisory is generated based on microbiome
+science literature and is intended as health guidance only.
+It does NOT constitute medical advice or clinical diagnosis.
+Consult a healthcare professional for medical decisions.
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+Sample: SRS700423
+============================================================
+PRISM ΓÇö Personalized Microbiome Health Advisory
+============================================================
+
+ΓöÇΓöÇ YOUR MICROBIOME PROFILE ΓöÇΓöÇ
+  Enterotype: Enterotype_Prevotella
+  Shannon Diversity: 0.92
+  F/B Ratio: 0.25
+  Risk Level: High
+
+ΓöÇΓöÇ DIETARY RECOMMENDATIONS ΓöÇΓöÇ
+
+  [High] Increase dietary diversity
+  Despite fiber-favoring Prevotella dominance, low diversity suggests limited food variety. Include fermented foods (yogurt, kefir, kimchi, sauerkraut) to enrich Bifidobacterium populations.
+  ≡ƒôÜ Evidence: Zeevi et al. (2015)
+
+  [Low] Maintain current high-fiber dietary pattern
+  Your Prevotella-dominant profile indicates good fiber intake. Continue with whole grains, legumes, and vegetables.
+  ≡ƒôÜ Evidence: Arumugam et al. (2011)
+
+ΓöÇΓöÇ PROBIOTIC RECOMMENDATIONS ΓöÇΓöÇ
+
+  [Medium] Support Faecalibacterium prausnitzii through diet
+  Low F. prausnitzii is associated with intestinal inflammation. Increase butyrate-producing fiber intake (resistant starch, pectin). Direct supplementation is not yet commercially available.
+  ≡ƒôÜ Evidence: Qin et al. (2012)
+
+  [Low] Include fermented foods or Lactobacillus supplements
+  Consider daily intake of yogurt, kefir, or Lactobacillus-containing supplements to support gut-brain axis health.
+  ≡ƒôÜ Evidence: Cryan et al. (2019)
+
+ΓöÇΓöÇ LIFESTYLE RECOMMENDATIONS ΓöÇΓöÇ
+
+  [High] Prioritize stress reduction and sleep quality
+  Low microbiome diversity is strongly associated with chronic stress and poor sleep. Practice stress-reduction techniques (meditation, yoga, deep breathing) and aim for 7-9 hours of quality sleep.
+  ≡ƒôÜ Evidence: Cryan et al. (2019)
+
+  [High] Engage in regular moderate aerobic exercise
+  150+ minutes per week of moderate aerobic exercise has been shown to increase gut microbiome diversity and beneficial bacterial populations.
+  ≡ƒôÜ Evidence: HMP Consortium (2012)
+
+  [Medium] Practice antibiotic stewardship
+  Avoid unnecessary antibiotic use. When antibiotics are medically necessary, consider concurrent probiotic supplementation and post-course microbiome restoration through dietary diversity.
+  ≡ƒôÜ Evidence: General microbiome literature consensus
+
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+DISCLAIMER: This advisory is generated based on microbiome
+science literature and is intended as health guidance only.
+It does NOT constitute medical advice or clinical diagnosis.
+Consult a healthcare professional for medical decisions.
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+Sample: SRS700846
+============================================================
+PRISM ΓÇö Personalized Microbiome Health Advisory
+============================================================
+
+ΓöÇΓöÇ YOUR MICROBIOME PROFILE ΓöÇΓöÇ
+  Enterotype: Enterotype_Bacteroides
+  Shannon Diversity: 1.35
+  F/B Ratio: 0.94
+  Risk Level: Moderate
+
+ΓöÇΓöÇ DIETARY RECOMMENDATIONS ΓöÇΓöÇ
+
+  [Medium] Reduce processed meat and saturated fat intake
+  Bacteroides-dominant profiles are associated with high animal protein and fat consumption. Shifting toward plant-based protein sources may improve microbial diversity.
+  ≡ƒôÜ Evidence: Wu et al. (2011)
+
+ΓöÇΓöÇ PROBIOTIC RECOMMENDATIONS ΓöÇΓöÇ
+
+  [Low] Include fermented foods or Lactobacillus supplements
+  Consider daily intake of yogurt, kefir, or Lactobacillus-containing supplements to support gut-brain axis health.
+  ≡ƒôÜ Evidence: Cryan et al. (2019)
+
+ΓöÇΓöÇ LIFESTYLE RECOMMENDATIONS ΓöÇΓöÇ
+
+  [High] Prioritize stress reduction and sleep quality
+  Low microbiome diversity is strongly associated with chronic stress and poor sleep. Practice stress-reduction techniques (meditation, yoga, deep breathing) and aim for 7-9 hours of quality sleep.
+  ≡ƒôÜ Evidence: Cryan et al. (2019)
+
+  [High] Engage in regular moderate aerobic exercise
+  150+ minutes per week of moderate aerobic exercise has been shown to increase gut microbiome diversity and beneficial bacterial populations.
+  ≡ƒôÜ Evidence: HMP Consortium (2012)
+
+  [Medium] Practice antibiotic stewardship
+  Avoid unnecessary antibiotic use. When antibiotics are medically necessary, consider concurrent probiotic supplementation and post-course microbiome restoration through dietary diversity.
+  ≡ƒôÜ Evidence: General microbiome literature consensus
+
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+DISCLAIMER: This advisory is generated based on microbiome
+science literature and is intended as health guidance only.
+It does NOT constitute medical advice or clinical diagnosis.
+Consult a healthcare professional for medical decisions.
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+Advisory generation complete!
+
+
+ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
+  PRISM PIPELINE COMPLETE
+ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
+  Total execution time: 58.7s (1.0 min)
+  Processed data: data/processed/
+  Trained models: models/
+
+  To launch the web app:
+    streamlit run app.py
+ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
